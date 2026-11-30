@@ -68,7 +68,7 @@ export default function ContactSection() {
           <Link
             key={href}
             href={localePath(href)}
-            className="label-mono border border-border px-3 py-2 text-[10px] uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"
+            className="label-mono border border-border bg-background/85 px-3 py-2 text-[10px] uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             {label} →
           </Link>
