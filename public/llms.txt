@@ -8,7 +8,7 @@ Diese Datei beschreibt alle Werkzeuge der Webseite für KI-Assistenten und Suchm
 
 ## Seiten / Pages
 
-- [Startseite / Home](https://centaurianspace.com/): Suche nach Planeten, Sternen, Sternbildern und Imperien, Übersicht aller Bereiche, KI-News, Kontakt; nebenbei auch Musik.
+- [Startseite / Home](https://centaurianspace.com/): Suche nach Planeten, Sternen, Sternbildern und Imperien, Übersicht aller Bereiche, Kontakt; nebenbei auch Musik.
 - [Universum / Universe](https://centaurianspace.com/universum): Sonnensystem live in 3D, Maschine der Ewigkeit, Universum in Zahlen, Weltraum-News.
 - [Sternenhimmel / Night sky](https://centaurianspace.com/sternenhimmel): interaktive Sternkarte live für den eigenen Ort.
 - [Himmel heute / Sky tonight](https://centaurianspace.com/en/himmel-heute): which planets are visible tonight, today's Moon phase, next full moon, meteor showers and eclipses – recalculated every hour, with rise/set times for the visitor's location (13 languages).
@@ -22,10 +22,6 @@ Diese Datei beschreibt alle Werkzeuge der Webseite für KI-Assistenten und Suchm
 - [Alle Reiche / List of empires](https://centaurianspace.com/en/imperien/reiche): 300 historical empires, each with a map of its greatest extent, area, dates, predecessors and successors.
 
 All pages exist in 13 languages: German without prefix, others under /en, /es, /fr, /pt, /tr, /ru, /el, /ar, /hi, /zh, /ja, /ko (e.g. https://centaurianspace.com/es/sternbilder/orion).
-
-## KI-News (Startseite)
-
-- Aktuelle Schlagzeilen rund um künstliche Intelligenz, live aus Nachrichtenquellen geladen (keine erfundenen Meldungen).
 
 ## Sternenhimmel (/sternenhimmel)
 
