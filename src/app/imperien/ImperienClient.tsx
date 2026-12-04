@@ -2188,7 +2188,7 @@ export default function ImperienClient() {
           <p className="label-mono mt-2 text-[11px] uppercase tracking-wide text-accent sm:text-xs">
             {t("empiresSeoTagline")}
           </p>
-          <SupportPill className="mt-3" />
+          <div className="mt-3 flex justify-center"><SupportPill /></div>
           <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-muted sm:text-xs">
             {t("empiresIntroPrefix")}{" "}
             <a
