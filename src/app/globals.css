@@ -666,3 +666,11 @@ a.hud-card.feat-card:hover {
 @keyframes app-spin { to { transform: rotate(360deg); } }
 @keyframes app-pulse { 50% { box-shadow: 0 0 40px -2px rgba(var(--hud-accent), .95); } }
 @media (prefers-reduced-motion: reduce) { .app-orbit i, .app-cta { animation: none; } }
+
+/* Unterstützen-Pille auf der Startseite: sanft pulsierendes Leuchten */
+@keyframes support-pulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(255, 80, 60, 0.25); }
+  50% { box-shadow: 0 0 26px rgba(255, 80, 60, 0.6); }
+}
+.support-pill { animation: support-pulse 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .support-pill { animation: none; } }

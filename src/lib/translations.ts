@@ -1302,9 +1302,23 @@ const TRANSLATIONS_SOURCE = {
     hi: "Support Centaurian", zh: "Support Centaurian", ko: "Support Centaurian", ja: "Support Centaurian", tr: "Support Centaurian", ru: "Support Centaurian", ar: "Support Centaurian", el: "Support Centaurian", id: "Support Centaurian", fa: "Support Centaurian",
   },
   supportKofiSub: {
-    de: "Deine Unterstützung entwickelt Centaurian weiter und hält es lebendig.", en: "Your support helps Centaurian grow and keeps it alive.", es: "Tu apoyo hace crecer Centaurian y lo mantiene vivo.", fr: "Ton soutien fait évoluer Centaurian et le garde vivant.", pt: "Seu apoio faz o Centaurian crescer e o mantém vivo.",
-    hi: "Your support helps Centaurian grow and keeps it alive.", zh: "Your support helps Centaurian grow and keeps it alive.", ko: "Your support helps Centaurian grow and keeps it alive.", ja: "Your support helps Centaurian grow and keeps it alive.", tr: "Your support helps Centaurian grow and keeps it alive.", ru: "Your support helps Centaurian grow and keeps it alive.", ar: "Your support helps Centaurian grow and keeps it alive.", el: "Your support helps Centaurian grow and keeps it alive.", id: "Your support helps Centaurian grow and keeps it alive.", fa: "Your support helps Centaurian grow and keeps it alive.",
+    de: "Centaurian ist ein privates Projekt ohne Werbung. Server und Domain bezahle ich selbst. Schon ein kleiner Betrag hilft, es am Leben zu halten.",
+    en: "Centaurian is a private, ad-free project. I pay for the server and domain myself. Even a small amount helps keep it alive.",
+    es: "Centaurian es un proyecto privado y sin anuncios. El servidor y el dominio los pago yo. Hasta una pequeña aportación ayuda a mantenerlo vivo.",
+    fr: "Centaurian est un projet privé, sans pub. Je paie moi-même le serveur et le domaine. Même un petit montant aide à le garder en vie.",
+    pt: "O Centaurian é um projeto privado e sem anúncios. Eu mesmo pago o servidor e o domínio. Até um pequeno valor ajuda a mantê-lo vivo.",
+    tr: "Centaurian reklamsız, kişisel bir projedir. Sunucu ve alan adını kendim ödüyorum. Küçük bir katkı bile onu ayakta tutmaya yardımcı olur.",
+    ru: "Centaurian — личный проект без рекламы. Сервер и домен я оплачиваю сам. Даже небольшая сумма помогает поддерживать его жизнь.",
+    el: "Το Centaurian είναι ένα προσωπικό έργο χωρίς διαφημίσεις. Τον διακομιστή και το domain τα πληρώνω ο ίδιος. Ακόμη και ένα μικρό ποσό βοηθά να παραμείνει ζωντανό.",
+    ar: "Centaurian مشروع شخصي بلا إعلانات. أدفع تكاليف الخادم والنطاق بنفسي. حتى مبلغ صغير يساعد على إبقائه حياً.",
+    hi: "Centaurian बिना विज्ञापन वाला एक निजी प्रोजेक्ट है। सर्वर और डोमेन का खर्च मैं खुद उठाता हूँ। छोटी सी मदद भी इसे चालू रखने में काम आती है।",
+    zh: "Centaurian 是一个没有广告的个人项目。服务器和域名费用由我自己承担。哪怕一点小小的支持，也能帮助它继续运行。",
+    ja: "Centaurian は広告のない個人プロジェクトです。サーバーとドメインの費用は自分で払っています。少額でも、続けていく助けになります。",
+    ko: "Centaurian은 광고 없는 개인 프로젝트입니다. 서버와 도메인 비용은 제가 직접 냅니다. 작은 금액이라도 운영을 이어가는 데 큰 도움이 됩니다.",
+    id: "Centaurian adalah proyek pribadi tanpa iklan. Server dan domain saya bayar sendiri. Bahkan jumlah kecil pun membantu menjaganya tetap hidup.",
+    fa: "Centaurian یک پروژه شخصی و بدون تبلیغ است. هزینه سرور و دامنه را خودم می‌پردازم. حتی مبلغ کوچک هم به زنده ماندنش کمک می‌کند.",
   },
+
 
   supportUs: {
     de: "Unterstütze uns", en: "Support us", es: "Apóyanos", fr: "Soutiens-nous", pt: "Apoie-nos",
