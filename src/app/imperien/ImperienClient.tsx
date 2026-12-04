@@ -11,6 +11,7 @@ import Spinner from "@/components/ui/Spinner";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import { toolTexts } from "@/lib/history/toolsText";
 import { useLanguage, type Lang } from "@/contexts/LanguageContext";
+import SupportPill from "@/components/SupportPill";
 import type { TranslationKey } from "@/lib/translations";
 import { translateLanguageValue } from "@/lib/languageNameTranslations";
 import { relUi } from "@/lib/religion/text";
@@ -2187,6 +2188,7 @@ export default function ImperienClient() {
           <p className="label-mono mt-2 text-[11px] uppercase tracking-wide text-accent sm:text-xs">
             {t("empiresSeoTagline")}
           </p>
+          <SupportPill className="mt-3" />
           <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-muted sm:text-xs">
             {t("empiresIntroPrefix")}{" "}
             <a
