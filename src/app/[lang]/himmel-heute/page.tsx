@@ -3,7 +3,7 @@ import SkyTodayView, { skyTodayMetadata } from "@/components/space/SkyTodayView"
 import { isPrefixedLang } from "@/lib/seoI18n";
 
 /** Himmel heute in den anderen Sprachen (/en/himmel-heute …). Täglich neu erzeugt. */
-export const revalidate = 86400;
+export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ lang: string }> };
 
