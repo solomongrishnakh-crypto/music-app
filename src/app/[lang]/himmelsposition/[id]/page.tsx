@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SkyPosView, { skyPosMetadata } from "@/components/space/SkyPosView";
