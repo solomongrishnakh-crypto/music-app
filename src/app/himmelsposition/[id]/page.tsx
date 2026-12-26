@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function SkyPosPage({ params }: Props) {
+  await connection();
   const e = findSkyEntry((await params).id);
   if (!e) notFound();
   return <SkyPosView e={e} lang="de" />;
