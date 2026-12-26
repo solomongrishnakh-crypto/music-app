@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LangHimmelHeute({ params }: Props) {
+  await connection();
   const { lang } = await params;
   return <SkyTodayView lang={isPrefixedLang(lang) ? lang : "en"} />;
 }
