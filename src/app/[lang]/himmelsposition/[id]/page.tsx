@@ -8,7 +8,7 @@ type Props = { params: Promise<{ lang: string; id: string }> };
 
 // 14 Sprachen × viele Objekte: erst beim ersten Aufruf erzeugen, dann täglich auffrischen
 export const dynamicParams = true;
-export const revalidate = 86400;
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return [];
