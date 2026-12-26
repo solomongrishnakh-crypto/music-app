@@ -12,3 +12,7 @@ _to_delete/
 # Schluessel nie einchecken
 *.jks
 upload*.keystore
+
+.open-next/
+.dev.vars
+cloudflare-env.d.ts
