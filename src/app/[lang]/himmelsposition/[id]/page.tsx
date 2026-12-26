@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LangSkyPosPage({ params }: Props) {
+  await connection();
   const { lang, id } = await params;
   const e = findSkyEntry(id);
   if (!e || !isPrefixedLang(lang)) notFound();
