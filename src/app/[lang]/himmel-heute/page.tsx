@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import SkyTodayView, { skyTodayMetadata } from "@/components/space/SkyTodayView";
 import { isPrefixedLang } from "@/lib/seoI18n";
