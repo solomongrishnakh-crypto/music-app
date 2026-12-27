@@ -11,4 +11,6 @@ Do not deploy, change DNS, or remove Vercel without the owner's separate approva
 
 Caching: SSG uses read-only Workers Static Assets. Date-dependent sky pages are SSR (dynamic), so no permanently stale date. Do not use KV for Next ISR: free tier permits only 1,000 writes/day. Any other remaining ISR/data fetch routes require validation. Feedback entries cost 1 write each; APK counter uses one sampled entry per ~20 eligible downloads (approximate, never exact). This is an intentional free-tier tradeoff.
 
+Workers Builds: production branch must be `cloudflare` (build `npm run cf:build`, deploy `npx wrangler deploy`). With any other production branch, Cloudflare runs `npx wrangler preview` instead, which fails without a `previews` block.
+
 Warnings: Existing Vercel Blob feedback and download data are not migrated automatically. Static _headers apply to assets only; Next response headers in next.config.ts apply to Worker-generated responses. Test both. A redirect specific to centaurian.vercel.app cannot be relied on after Vercel is paused.
