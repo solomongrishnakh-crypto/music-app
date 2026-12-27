@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ReichView, { reichMetadata } from "@/components/reiche/ReichView";
-import { loadReich } from "@/lib/history/reiche";
-import { isPrefixedLang } from "@/lib/seoI18n";
+import { REICHE_INDEX, loadReich } from "@/lib/history/reiche";
+import { PREFIXED_LANGS, isPrefixedLang } from "@/lib/seoI18n";
 
 /**
  * Reich-Seite in einer anderen Sprache (/en/imperien/reich/roemisches-reich).
- * 300 Reiche × 12 Sprachen wären zu viele Seiten für einen Build — sie
- * werden beim ersten Aufruf erzeugt und danach dauerhaft zwischengespeichert.
+ * Alle Sprachen × Reiche werden beim Build fest erzeugt.
  */
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -15,7 +14,7 @@ export const dynamicParams = true;
 export const revalidate = false;
 
 export function generateStaticParams() {
-  return [];
+  return PREFIXED_LANGS.flatMap((lang) => REICHE_INDEX.map((r) => ({ lang, slug: r.slug })));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

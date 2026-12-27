@@ -14,5 +14,6 @@ _to_delete/
 upload*.keystore
 
 .open-next/
+/public/data/reiche/
 .dev.vars
 cloudflare-env.d.ts

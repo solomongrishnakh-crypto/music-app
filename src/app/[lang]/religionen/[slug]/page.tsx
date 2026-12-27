@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DetailView, detailMetadata } from "@/components/religion/ReligionViews";
-import { isPrefixedLang } from "@/lib/seoI18n";
-import { slugToKey } from "@/lib/religion/text";
+import { PREFIXED_LANGS, isPrefixedLang } from "@/lib/seoI18n";
+import { REL_KEYS, REL_SLUG, slugToKey } from "@/lib/religion/text";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
 export const dynamicParams = true;
 export const revalidate = false;
 export function generateStaticParams() {
-  return [];
+  return PREFIXED_LANGS.flatMap((lang) => REL_KEYS.map((k) => ({ lang, slug: REL_SLUG[k] })));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

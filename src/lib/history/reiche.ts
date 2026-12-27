@@ -1,5 +1,4 @@
 import INDEX from "@/data/reiche/index.json";
-import ALLE from "@/data/reiche/alle.json";
 
 /**
  * Daten für die Einzelseiten /imperien/reich/[slug] (Nutzerwunsch 07.10.2026:
@@ -11,8 +10,8 @@ import ALLE from "@/data/reiche/alle.json";
  * (Fläche auf der Kugel aus den Grenzen berechnet), Karte dieser Ausdehnung
  * als SVG, Flächenverlauf, Vorgänger/Nachfolger (welche Reiche dasselbe
  * Gebiet direkt davor/danach beherrschten) und zeitgleiche Nachbarn.
- * Alle Seiten werden beim Build fest erzeugt — zur Laufzeit wird nichts
- * gelesen oder berechnet.
+ * Alle Seiten werden beim Build fest erzeugt; nur wenn der Worker eine Seite
+ * doch selbst rendert, liest er die Datei des Reichs über env.ASSETS.
  */
 export interface ReichRef {
   n: string; // englischer Name aus dem Datensatz
@@ -40,13 +39,36 @@ export interface Reich extends ReichIndexEntry {
 
 export const REICHE_INDEX = INDEX as unknown as ReichIndexEntry[];
 
-// Alle Reich-Daten liegen in EINER Datei (ca. 15 MB). Sie wird fest in den
-// Server-Code eingebunden (nicht ins Browser-Bundle) — so funktionieren auch
-// die Sprachversionen, die erst beim ersten Aufruf erzeugt werden.
-const ALLE_MAP = ALLE as unknown as Record<string, Reich>;
+const SLUGS = new Set(REICHE_INDEX.map((r) => r.slug));
+
+// Alle Reich-Daten (ca. 16 MB) sind bewusst NICHT im Server-Code: der Worker
+// darf höchstens 3 MB (gzip) groß sein.
+let alleMap: Promise<Record<string, Reich>> | undefined;
+
+/** Beim Build (und in "next dev"): alle Daten einmal pro Prozess per fs lesen. */
+function readAlle(): Promise<Record<string, Reich>> {
+  alleMap ??= (async () => {
+    const { readFile } = await import("node:fs/promises");
+    const { join } = await import("node:path");
+    return JSON.parse(await readFile(join(process.cwd(), "src/data/reiche/alle.json"), "utf8"));
+  })();
+  return alleMap;
+}
+
+/** Im Worker: nur das eine Reich aus public/data/reiche/ (scripts/split-reiche.mjs). */
+async function fetchReich(slug: string): Promise<Reich> {
+  const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+  const assets = (getCloudflareContext().env as { ASSETS?: { fetch: typeof fetch } }).ASSETS;
+  if (!assets) throw new Error("ASSETS-Binding fehlt");
+  const res = await assets.fetch(`https://assets.local/data/reiche/${slug}.json`);
+  if (!res.ok) throw new Error(`Reich-Daten ${slug}: HTTP ${res.status}`);
+  return (await res.json()) as Reich;
+}
 
 export async function loadReich(slug: string): Promise<Reich | null> {
-  return ALLE_MAP[slug] ?? null;
+  if (!SLUGS.has(slug)) return null;
+  const inWorker = typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers";
+  return inWorker ? fetchReich(slug) : ((await readAlle())[slug] ?? null);
 }
 
 export function reichName(r: { de: string | null; en?: string; n?: string }): string {
