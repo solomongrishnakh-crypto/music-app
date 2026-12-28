@@ -29,7 +29,7 @@ export default function CosmosResults({ hits }: { hits: CosmosHit[] }) {
   return (
     <div className="mx-auto mt-6 grid w-full max-w-2xl grid-cols-1 gap-2.5 sm:grid-cols-2">
       {hits.map((x) => (
-        <Link key={x.key} href={localePath(x.href)} className="hud-card group relative flex items-center gap-3 overflow-hidden p-3">
+        <Link prefetch={false} key={x.key} href={localePath(x.href)} className="hud-card group relative flex items-center gap-3 overflow-hidden p-3">
           <span className="text-2xl" aria-hidden="true">{ICON[x.kind]}</span>
           <span className="min-w-0 flex-1">
             <span className="block truncate font-display text-sm font-bold uppercase tracking-wide text-foreground">{x.title}</span>

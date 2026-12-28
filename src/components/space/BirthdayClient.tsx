@@ -128,7 +128,7 @@ export default function BirthdayClient() {
               <ul className="mt-3 flex flex-wrap gap-2">
                 {info.emp.map((e) => (
                   <li key={e.slug}>
-                    <Link
+                    <Link prefetch={false}
                       href={localePath(`/imperien/reich/${e.slug}`)}
                       className="label-mono inline-block border border-border px-3 py-1.5 text-xs text-foreground transition-colors hover:border-accent hover:text-accent"
                     >

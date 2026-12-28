@@ -128,9 +128,9 @@ export default function ConstView({ c, lang }: { c: Constellation; lang: Lang })
     <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
         <span>/</span>
-        <Link href={langPath("/sternbilder", lang)} className="hover:text-accent">{T.crumbSky}</Link>
+        <Link prefetch={false} href={langPath("/sternbilder", lang)} className="hover:text-accent">{T.crumbSky}</Link>
       </nav>
       <p className="label-mono text-xs uppercase text-accent">{T.kind}</p>
       <h1 className="font-display mt-2 text-3xl font-bold text-foreground sm:text-5xl">{v.name}</h1>
@@ -156,7 +156,7 @@ export default function ConstView({ c, lang }: { c: Constellation; lang: Lang })
         ))}
       </dl>
 
-      <Link
+      <Link prefetch={false}
         href={`${langPath("/sternenhimmel", lang)}?c=${c.abbr}`}
         className="mt-5 inline-block border border-accent px-4 py-2.5 text-sm uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-black"
       >
@@ -198,7 +198,7 @@ export default function ConstView({ c, lang }: { c: Constellation; lang: Lang })
         <ul className="mt-3 flex flex-wrap gap-2">
           {CONSTELLATIONS.filter((o) => o.rank <= 1 && o.slug !== c.slug).map((o) => (
             <li key={o.slug}>
-              <Link
+              <Link prefetch={false}
                 href={langPath(`/sternbilder/${o.slug}`, lang)}
                 className="inline-block border border-border px-3 py-1.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
               >
@@ -232,21 +232,21 @@ export function ConstIndexView({ lang }: { lang: Lang }) {
   return (
     <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-4xl px-4 pb-16 pt-6 sm:px-6">
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
       </nav>
       <h1 className="font-display text-2xl font-bold text-foreground sm:text-4xl">{T.indexTitle}</h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-foreground/90">{T.indexIntro}</p>
       <ul className="mt-8 grid gap-x-6 gap-y-1 sm:grid-cols-2">
         {list.map((c) => (
           <li key={c.slug} className="flex items-baseline justify-between gap-2 border-b border-border/60 py-1.5">
-            <Link href={langPath(`/sternbilder/${c.slug}`, lang)} className="text-sm text-foreground hover:text-accent">
+            <Link prefetch={false} href={langPath(`/sternbilder/${c.slug}`, lang)} className="text-sm text-foreground hover:text-accent">
               {constName(c, lang)}
             </Link>
             <span className="label-mono shrink-0 text-[10px] text-muted">{c.la}</span>
           </li>
         ))}
       </ul>
-      <Link
+      <Link prefetch={false}
         href={langPath("/sternenhimmel", lang)}
         className="mt-8 inline-block border border-accent px-4 py-2.5 text-sm uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-black"
       >

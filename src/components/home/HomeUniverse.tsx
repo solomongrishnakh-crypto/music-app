@@ -33,13 +33,13 @@ export default function HomeUniverse() {
         <SizeComparison index="02" />
       </Lazy>
       <p className="mb-10 -mt-6 text-center">
-        <Link
+        <Link prefetch={false}
           href={localePath("/groessenvergleich")}
           className="label-mono inline-block border border-border px-3 py-1.5 text-[10px] uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"
         >
           {(SIZE_PAGE[lang] ?? SIZE_PAGE.en).link} →
         </Link>
-        <Link
+        <Link prefetch={false}
           href={localePath("/weltraum-rechner")}
           className="label-mono ml-2 inline-block border border-border px-3 py-1.5 text-[10px] uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"
         >

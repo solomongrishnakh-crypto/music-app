@@ -2171,7 +2171,7 @@ export default function ImperienClient() {
 
       <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 pb-12 pt-6 sm:px-8 sm:pt-8">
         <div className="mb-4 flex items-center justify-between">
-          <Link
+          <Link prefetch={false}
             href={localePath("/")}
             className="label-mono inline-flex w-fit items-center gap-2 text-xs uppercase text-muted transition-colors hover:text-accent"
           >
@@ -2431,7 +2431,7 @@ export default function ImperienClient() {
                   {/* Eigene Seite zum Reich (Karte der größten Ausdehnung,
                       Vorgänger/Nachfolger) — Nutzerwunsch 07.10.2026 */}
                   {!selected.prehistoric && (REICH_SLUGS as Record<string, string>)[selected.name] && (
-                    <Link
+                    <Link prefetch={false}
                       href={localePath(`/imperien/reich/${(REICH_SLUGS as Record<string, string>)[selected.name]}`)}
                       className="label-mono mt-2 inline-flex items-center gap-1 text-xs uppercase text-accent hover:underline"
                     >
@@ -2699,7 +2699,7 @@ export default function ImperienClient() {
         <CosmicCalendar index="01" />
 
         {/* Nutzerwunsch 17.10.2026: Geschichts-Werkzeuge direkt unter dem Kosmischen Kalender */}
-      <Link
+      <Link prefetch={false}
         href={localePath("/imperien/werkzeuge")}
         className="group relative mt-6 block overflow-hidden rounded-xl border border-accent/40 bg-gradient-to-br from-accent/15 via-surface-elevated to-transparent p-4 shadow-[0_0_30px_-10px_var(--accent)] backdrop-blur transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-[0_0_40px_-8px_var(--accent)] sm:p-5"
       >
@@ -2720,7 +2720,7 @@ export default function ImperienClient() {
       </Link>
 
         {/* Nutzerwunsch 28.10.2026: Religionskarte, direkt unter den Werkzeugen */}
-        <Link
+        <Link prefetch={false}
           href={localePath("/religionen")}
           className="group relative mt-4 block overflow-hidden rounded-xl border border-accent/40 bg-gradient-to-br from-accent/15 via-surface-elevated to-transparent p-4 shadow-[0_0_30px_-10px_var(--accent)] backdrop-blur transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-[0_0_40px_-8px_var(--accent)] sm:p-5"
         >
@@ -2740,13 +2740,13 @@ export default function ImperienClient() {
             entfernt (steht schon in der Karte); nur der Link zur
             Reichs-Liste bleibt. */}
         <div className="mt-16 border-t border-border pt-10">
-          <Link
+          <Link prefetch={false}
             href={localePath("/imperien/reiche")}
             className="label-mono mt-8 inline-block border border-border px-4 py-2.5 text-xs uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             {t("empiresAllEmpires")} →
           </Link>
-          <Link
+          <Link prefetch={false}
             href={localePath("/imperien/werkzeuge")}
             className="label-mono ms-3 mt-8 inline-block border border-border px-4 py-2.5 text-xs uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"
           >

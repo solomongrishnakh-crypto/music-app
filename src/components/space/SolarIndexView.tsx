@@ -31,14 +31,14 @@ export default function SolarIndexView({ lang }: { lang: Lang }) {
   return (
     <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-4xl px-4 pb-16 pt-6 sm:px-6">
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
       </nav>
       <h1 className="font-display text-2xl font-bold text-foreground sm:text-4xl">{T.solarTitle}</h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-foreground/90">{T.solarIntro}</p>
       <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {SPACE_BODIES.map((b) => (
           <li key={b.id}>
-            <Link
+            <Link prefetch={false}
               href={langPath(`/sonnensystem/${b.id}`, lang)}
               className="hud-card group block border border-border p-3 transition-colors hover:border-accent"
             >
@@ -52,7 +52,7 @@ export default function SolarIndexView({ lang }: { lang: Lang }) {
           </li>
         ))}
       </ul>
-      <Link
+      <Link prefetch={false}
         href={langPath("/universum", lang)}
         className="mt-8 inline-block border border-accent px-4 py-2.5 text-sm uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-black"
       >

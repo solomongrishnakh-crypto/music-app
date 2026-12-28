@@ -94,13 +94,13 @@ export default function SkyTodayView({ lang }: { lang: Lang }) {
     <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-4xl px-4 pb-16 pt-6 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{S.crumbHome}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{S.crumbHome}</Link>
         <span aria-hidden="true">/</span>
         <span>{T.h1}</span>
       </nav>
       <h1 className="font-display text-2xl font-bold text-foreground sm:text-4xl">{T.title}</h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-foreground/90">{T.intro}</p>
-      <Link
+      <Link prefetch={false}
         href={skyHref}
         className="mt-5 inline-block border border-accent px-4 py-2.5 text-sm uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-black"
       >
@@ -132,9 +132,9 @@ export default function SkyTodayView({ lang }: { lang: Lang }) {
       </section>
 
       <nav className="mt-10 flex flex-wrap gap-2">
-        <Link href={skyHref} className="border border-accent px-3 py-2 text-xs uppercase tracking-wide text-accent hover:bg-accent hover:text-black">▶ {T.liveCta}</Link>
-        <Link href={langPath("/sternbilder", lang)} className="border border-border px-3 py-2 text-xs uppercase tracking-wide text-foreground hover:border-accent hover:text-accent">{localize(TRANSLATIONS.linkConstellations as unknown as Record<Lang, string>, lang)}</Link>
-        <Link href={langPath("/sonnensystem", lang)} className="border border-border px-3 py-2 text-xs uppercase tracking-wide text-foreground hover:border-accent hover:text-accent">{localize(TRANSLATIONS.linkAllPlanets as unknown as Record<Lang, string>, lang)}</Link>
+        <Link prefetch={false} href={skyHref} className="border border-accent px-3 py-2 text-xs uppercase tracking-wide text-accent hover:bg-accent hover:text-black">▶ {T.liveCta}</Link>
+        <Link prefetch={false} href={langPath("/sternbilder", lang)} className="border border-border px-3 py-2 text-xs uppercase tracking-wide text-foreground hover:border-accent hover:text-accent">{localize(TRANSLATIONS.linkConstellations as unknown as Record<Lang, string>, lang)}</Link>
+        <Link prefetch={false} href={langPath("/sonnensystem", lang)} className="border border-border px-3 py-2 text-xs uppercase tracking-wide text-foreground hover:border-accent hover:text-accent">{localize(TRANSLATIONS.linkAllPlanets as unknown as Record<Lang, string>, lang)}</Link>
       </nav>
 
       <p className="mt-12 border-t border-border pt-4 text-xs text-muted">{T.credit}</p>

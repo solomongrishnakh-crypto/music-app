@@ -160,9 +160,9 @@ export default function SkyPosView({ e, lang }: { e: SkyEntry; lang: Lang }) {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(j) }} />
       ))}
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
         <span>/</span>
-        <Link href={langPath("/himmelsposition", lang)} className="hover:text-accent">{S.crumbSky}</Link>
+        <Link prefetch={false} href={langPath("/himmelsposition", lang)} className="hover:text-accent">{S.crumbSky}</Link>
       </nav>
       <h1 className="font-display text-3xl font-bold text-foreground sm:text-5xl">{fill(S.h1, vars)}</h1>
       <p className="mt-5 text-lg leading-relaxed text-foreground">{answer}</p>
@@ -185,14 +185,14 @@ export default function SkyPosView({ e, lang }: { e: SkyEntry; lang: Lang }) {
       </section>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link
+        <Link prefetch={false}
           href={skyLink(e, lang)}
           className="inline-block border border-accent px-4 py-2.5 text-sm uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-black"
         >
           ▶ {S.cta}
         </Link>
         {body && (
-          <Link
+          <Link prefetch={false}
             href={langPath(`/sonnensystem/${body.id}`, lang)}
             className="inline-block border border-border px-4 py-2.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
           >
@@ -200,7 +200,7 @@ export default function SkyPosView({ e, lang }: { e: SkyEntry; lang: Lang }) {
           </Link>
         )}
         {e.kind === "star" && (
-          <Link
+          <Link prefetch={false}
             href={langPath(`/sterne/${e.id}`, lang === "de" ? "de" : "en")}
             className="inline-block border border-border px-4 py-2.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
           >
@@ -217,7 +217,7 @@ export default function SkyPosView({ e, lang }: { e: SkyEntry; lang: Lang }) {
             <ul className="mt-2 flex flex-wrap gap-2">
               {g.items.filter((o) => o.id !== e.id).map((o) => (
                 <li key={o.id}>
-                  <Link
+                  <Link prefetch={false}
                     href={langPath(`/himmelsposition/${o.id}`, lang)}
                     className="inline-block border border-border px-3 py-1.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
                   >
@@ -229,7 +229,7 @@ export default function SkyPosView({ e, lang }: { e: SkyEntry; lang: Lang }) {
           </div>
         ))}
         <p className="mt-3">
-          <Link href={langPath("/himmelsposition", lang)} className="text-sm text-accent hover:underline">
+          <Link prefetch={false} href={langPath("/himmelsposition", lang)} className="text-sm text-accent hover:underline">
             {S.idxTitle} →
           </Link>
         </p>
@@ -250,7 +250,7 @@ export function SkyPosIndexView({ lang }: { lang: Lang }) {
   return (
     <main lang={lang} dir={dir(lang)} className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
         <span>/</span>
         <span>{S.crumbSky}</span>
       </nav>
@@ -262,7 +262,7 @@ export function SkyPosIndexView({ lang }: { lang: Lang }) {
           <ul className="mt-3 flex flex-wrap gap-2">
             {g.items.map((o) => (
               <li key={o.id}>
-                <Link
+                <Link prefetch={false}
                   href={langPath(`/himmelsposition/${o.id}`, lang)}
                   className="inline-block border border-border px-3 py-1.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
                 >

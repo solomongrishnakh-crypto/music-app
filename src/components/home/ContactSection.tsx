@@ -65,7 +65,7 @@ export default function ContactSection() {
             ["/imperien/werkzeuge", t("empiresTools")],
           ] as const
         ).map(([href, label]) => (
-          <Link
+          <Link prefetch={false}
             key={href}
             href={localePath(href)}
             className="label-mono border border-border bg-background/85 px-3 py-2 text-[10px] uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"

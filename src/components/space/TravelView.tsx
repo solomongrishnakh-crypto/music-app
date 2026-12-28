@@ -111,9 +111,9 @@ export default function TravelView({ d, v, lang }: { d: DestId; v: VehicleId; la
     <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{S.crumbHome}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{S.crumbHome}</Link>
         <span>/</span>
-        <Link href={langPath("/weltraum-rechner", lang)} className="hover:text-accent">{tools.link}</Link>
+        <Link prefetch={false} href={langPath("/weltraum-rechner", lang)} className="hover:text-accent">{tools.link}</Link>
       </nav>
 
       <h1 className="font-display text-3xl font-bold text-foreground sm:text-4xl">{title}</h1>
@@ -162,7 +162,7 @@ export default function TravelView({ d, v, lang }: { d: DestId; v: VehicleId; la
         <h2 className="font-display text-lg font-bold text-foreground">{tpl(T.h2About, { name: dest.name })}</h2>
         <p className="mt-3 leading-relaxed text-foreground/90">{dest.info}</p>
         {D.bodyId && (
-          <Link
+          <Link prefetch={false}
             href={langPath(`/sonnensystem/${D.bodyId}`, lang)}
             className="mt-3 inline-block text-sm text-accent hover:underline"
           >
@@ -192,7 +192,7 @@ export default function TravelView({ d, v, lang }: { d: DestId; v: VehicleId; la
                       {current ? (
                         <span className="font-semibold text-accent">{T.vehicles[o].name}</span>
                       ) : (
-                        <Link href={langPath(travelPath(d, o), lang)} className="text-foreground underline decoration-border hover:text-accent">
+                        <Link prefetch={false} href={langPath(travelPath(d, o), lang)} className="text-foreground underline decoration-border hover:text-accent">
                           {T.vehicles[o].name}
                         </Link>
                       )}
@@ -217,7 +217,7 @@ export default function TravelView({ d, v, lang }: { d: DestId; v: VehicleId; la
         <ul className="mt-3 flex flex-wrap gap-2">
           {DESTS.filter((o) => o !== d).map((o) => (
             <li key={o}>
-              <Link
+              <Link prefetch={false}
                 href={langPath(travelPath(o, v), lang)}
                 className="inline-block border border-border px-3 py-1.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
               >
@@ -229,7 +229,7 @@ export default function TravelView({ d, v, lang }: { d: DestId; v: VehicleId; la
       </section>
 
       <div className="mt-10">
-        <Link
+        <Link prefetch={false}
           href={langPath("/weltraum-rechner", lang)}
           className="inline-block border border-accent px-4 py-2.5 text-sm uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-black"
         >
@@ -265,7 +265,7 @@ export function TravelHub({ lang }: { lang: Lang }) {
                 </th>
                 {VEHICLES.map((v) => (
                   <td key={v} className="border-b border-border p-2">
-                    <Link href={langPath(travelPath(d, v), lang)} className="text-foreground underline decoration-border hover:text-accent">
+                    <Link prefetch={false} href={langPath(travelPath(d, v), lang)} className="text-foreground underline decoration-border hover:text-accent">
                       {fmtDuration(travelHours(DEST_DATA[d].mean, v), lang)}
                     </Link>
                   </td>

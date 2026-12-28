@@ -78,11 +78,11 @@ export default function MachineView({ lang }: { lang: Lang }) {
     <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
       </nav>
       <h1 className="font-display text-3xl font-bold text-foreground sm:text-5xl">{T.machineH1}</h1>
       <p className="mt-4 text-lg leading-relaxed text-foreground/90">{T.machineIntro}</p>
-      <Link
+      <Link prefetch={false}
         href={`${langPath("/universum", lang)}#maschine`}
         className="mt-6 inline-block border border-accent px-4 py-2.5 text-sm uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-black"
       >

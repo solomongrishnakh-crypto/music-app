@@ -89,7 +89,7 @@ export default function AppView({ lang }: { lang: Lang }) {
     />
     <main lang={lang} dir={RTL.has(lang) ? "rtl" : "ltr"} className="mx-auto max-w-3xl px-4 pb-20 pt-6 sm:px-6">
       <nav className="label-mono mb-6 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{a[I.back]}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{a[I.back]}</Link>
       </nav>
 
       <header className="app-hero relative overflow-hidden border border-accent/40 bg-surface-elevated p-5 sm:p-8">
@@ -98,7 +98,7 @@ export default function AppView({ lang }: { lang: Lang }) {
         <h1 className="relative mt-3 font-display text-3xl font-bold text-foreground sm:text-5xl">{a[I.title]}</h1>
         <p className="relative mt-4 max-w-xl text-sm leading-relaxed text-foreground/90 sm:text-base">{a[I.lead]}</p>
         <div className="relative mt-6 flex flex-wrap items-center gap-3">
-          <Link
+          <Link prefetch={false}
             href="/app/download"
             className="app-cta inline-flex items-center gap-3 border border-accent bg-accent px-6 py-3 font-bold uppercase tracking-wide text-black transition-opacity hover:opacity-90"
           >
@@ -173,7 +173,7 @@ export default function AppView({ lang }: { lang: Lang }) {
               ))}
             </ul>
             <p className="mt-3 text-xs">
-              <Link href={langPath("/datenschutz", lang)} className="text-accent underline underline-offset-4 hover:no-underline">
+              <Link prefetch={false} href={langPath("/datenschutz", lang)} className="text-accent underline underline-offset-4 hover:no-underline">
                 {PRIVACY_LABEL[lang] ?? PRIVACY_LABEL.en}
               </Link>
             </p>
@@ -194,7 +194,7 @@ export default function AppView({ lang }: { lang: Lang }) {
       </div>
 
       <div className="mt-8 flex justify-center">
-        <Link
+        <Link prefetch={false}
           href="/app/download"
           className="inline-flex items-center gap-3 border border-accent px-6 py-3 font-bold uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-black"
         >

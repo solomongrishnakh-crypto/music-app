@@ -82,7 +82,7 @@ export default function GeschichtsWerkzeuge({ lang }: { lang: Lang }) {
   const yearsTxt = (e: E) => fill(T.cmpYears, { n: dur(e).toLocaleString(lang) });
   const period = (e: E) => `${formatYearL(e.from, lang)} – ${e.to >= 2013 ? R.today : formatYearL(e.to, lang)}`;
   const link = (e: E, cls = "") => (
-    <Link href={langPath(`/imperien/reich/${e.slug}`, lang)} className={`hover:text-accent ${cls}`}>
+    <Link prefetch={false} href={langPath(`/imperien/reich/${e.slug}`, lang)} className={`hover:text-accent ${cls}`}>
       {name(e)}
     </Link>
   );
@@ -97,9 +97,9 @@ export default function GeschichtsWerkzeuge({ lang }: { lang: Lang }) {
   return (
     <main lang={lang} dir={rtl ? "rtl" : "ltr"} className="mx-auto max-w-4xl px-4 pb-16 pt-6 sm:px-6">
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{R.crumbHome}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{R.crumbHome}</Link>
         <span>/</span>
-        <Link href={langPath("/imperien", lang)} className="hover:text-accent">{R.crumbMap}</Link>
+        <Link prefetch={false} href={langPath("/imperien", lang)} className="hover:text-accent">{R.crumbMap}</Link>
       </nav>
       <h1 className="font-display text-2xl font-bold text-foreground sm:text-4xl">{T.h1}</h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-foreground/90">{fill(T.intro, { n: ALL.length })}</p>
@@ -478,7 +478,7 @@ function YearView({ T, lang, series, name, period, link }: Common & { series: Se
             {rows.length ? fill(T.yrCount, { n: rows.length, t: ALL.length, year: formatYearL(y, lang) }).replace(/\.\.$/, ".") : T.yrNone}
             {rows.length > 0 && <> {fill(T.yrBiggest, { name: name(rows[0].e), area: formatAreaL(rows[0].a, lang) })}</>}
           </p>
-          <Link href={`${langPath("/imperien", lang)}?jahr=${y}`} className="label-mono mt-3 inline-block border border-border px-4 py-2 text-xs uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent">
+          <Link prefetch={false} href={`${langPath("/imperien", lang)}?jahr=${y}`} className="label-mono mt-3 inline-block border border-border px-4 py-2 text-xs uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent">
             {T.yrMap} →
           </Link>
           <ul className="mt-4">

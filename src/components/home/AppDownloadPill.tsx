@@ -12,7 +12,7 @@ export default function AppDownloadPill() {
   const { t, localePath } = useLanguage();
   return (
     <div className="mb-12 flex justify-center sm:mb-16">
-      <Link href={localePath("/app")} title={t("appTopBtn") + " · Android"} className="dl-pill group cursor-pointer">
+      <Link prefetch={false} href={localePath("/app")} title={t("appTopBtn") + " · Android"} className="dl-pill group cursor-pointer">
         <span className="dl-pill-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4}>
             <path d="M12 5v10m0 0-4-4m4 4 4-4M6 19h12" strokeLinecap="round" strokeLinejoin="round" />

@@ -62,7 +62,7 @@ export default function MusicClient({ lang }: { lang: "de" | PrefixedLang }) {
       <div className="fixed inset-x-0 top-0 -z-10 h-[100lvh] overflow-hidden bg-background"><TunnelBackground /></div>
       <div className="mx-auto w-full max-w-3xl px-4 pb-28 pt-6 sm:px-6">
         <nav className="label-mono mb-6 text-xs uppercase text-muted">
-          <Link href={langPath("/", lang)} className="hover:text-accent">← {T.back}</Link>
+          <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">← {T.back}</Link>
         </nav>
 
         <header className="relative">
@@ -94,7 +94,7 @@ export default function MusicClient({ lang }: { lang: "de" | PrefixedLang }) {
           <h2 id="music-app-h" className="relative font-display text-xl font-bold text-foreground sm:text-2xl">{T.appH}</h2>
           <p className="relative mt-3 max-w-xl text-sm leading-relaxed text-foreground/85">{T.appP}</p>
           <div className="relative mt-5 flex flex-wrap items-center gap-3">
-            <Link
+            <Link prefetch={false}
               href="/app/download"
                 className="inline-flex items-center gap-2 border border-accent bg-accent px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-black transition-opacity hover:opacity-90"
             >
@@ -103,7 +103,7 @@ export default function MusicClient({ lang }: { lang: "de" | PrefixedLang }) {
               </svg>
               {T.appBtn}
             </Link>
-            <Link href={langPath("/app", lang)} className="label-mono border border-border px-4 py-2.5 text-xs uppercase text-foreground transition-colors hover:border-accent hover:text-accent">
+            <Link prefetch={false} href={langPath("/app", lang)} className="label-mono border border-border px-4 py-2.5 text-xs uppercase text-foreground transition-colors hover:border-accent hover:text-accent">
               {T.appMore} →
             </Link>
           </div>

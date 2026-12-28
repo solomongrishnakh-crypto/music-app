@@ -181,16 +181,16 @@ export function StarView({ s, lang }: { s: StarRow; lang: SLang }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{t.home}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{t.home}</Link>
         <span>/</span>
-        <Link href={langPath("/sterne", lang)} className="hover:text-accent">{t.index}</Link>
+        <Link prefetch={false} href={langPath("/sterne", lang)} className="hover:text-accent">{t.index}</Link>
       </nav>
       <p className="label-mono text-xs uppercase text-accent">{x.kindText} · {s[6]}</p>
       <h1 className="font-display mt-2 text-3xl font-bold text-foreground sm:text-5xl">{s[1]}</h1>
       <div className="mt-6 space-y-4 leading-relaxed text-foreground/90">
         {x.p.map((p, i) => <p key={i}>{p}</p>)}
       </div>
-      <Link href={langPath("/sternenhimmel", lang)} className="mt-6 inline-block border border-accent px-4 py-2.5 text-sm uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-black">
+      <Link prefetch={false} href={langPath("/sternenhimmel", lang)} className="mt-6 inline-block border border-accent px-4 py-2.5 text-sm uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-black">
         ▶ {t.open}
       </Link>
       <section className="mt-10">
@@ -208,10 +208,10 @@ export function StarView({ s, lang }: { s: StarRow; lang: SLang }) {
         <h2 className="font-display text-lg font-bold text-foreground">{t.more}</h2>
         <ul className="mt-3 flex flex-wrap gap-2">
           {near.map((o) => (
-            <li key={o[0]}><Link href={langPath(`/sterne/${o[0]}`, lang)} className={linkCls}>{o[1]}</Link></li>
+            <li key={o[0]}><Link prefetch={false} href={langPath(`/sterne/${o[0]}`, lang)} className={linkCls}>{o[1]}</Link></li>
           ))}
-          <li><Link href={langPath("/sterne", lang)} className={linkCls}>{t.index} →</Link></li>
-          <li><Link href={langPath("/objekte", lang)} className={linkCls}>{t.objects}</Link></li>
+          <li><Link prefetch={false} href={langPath("/sterne", lang)} className={linkCls}>{t.index} →</Link></li>
+          <li><Link prefetch={false} href={langPath("/objekte", lang)} className={linkCls}>{t.objects}</Link></li>
         </ul>
       </section>
       <p className="mt-12 border-t border-border pt-4 text-xs text-muted">{t.credit}</p>
@@ -225,7 +225,7 @@ export function StarIndexView({ lang }: { lang: SLang }) {
   return (
     <main lang={lang} className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
       <nav aria-label="breadcrumb" className="label-mono mb-6 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{t.home}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{t.home}</Link>
       </nav>
       <h1 className="font-display text-3xl font-bold text-foreground sm:text-5xl">{t.index}</h1>
       <p className="mt-4 leading-relaxed text-foreground/90">{t.idxIntro}</p>
@@ -234,7 +234,7 @@ export function StarIndexView({ lang }: { lang: SLang }) {
           const { kind } = kindOf(o[6]);
           return (
             <li key={o[0]}>
-              <Link href={langPath(`/sterne/${o[0]}`, lang)} className="hud-card block h-full border border-border p-4 transition-colors hover:border-accent">
+              <Link prefetch={false} href={langPath(`/sterne/${o[0]}`, lang)} className="hud-card block h-full border border-border p-4 transition-colors hover:border-accent">
                 <span className="label-mono text-[10px] uppercase text-accent">{KIND[lang][kind]} · {o[6]}</span>
                 <span className="font-display mt-1 block text-xl font-bold text-foreground">{o[1]}</span>
                 <span className="mt-2 block text-sm text-muted">{fmt(o[5], lang, o[5] < 20 ? 1 : 0)} {lang === "de" ? "Lichtjahre" : "light-years"} · {fmt(o[4], lang, 2)} mag</span>

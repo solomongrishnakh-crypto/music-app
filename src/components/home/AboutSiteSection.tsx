@@ -68,7 +68,7 @@ export default function AboutSiteSection() {
             <span className="label-mono text-[10px] uppercase tracking-wide text-muted">{t("contactsLabel")}</span>
             <ContactIcons />
           </div>
-          <Link href={localePath("/datenschutz")} className="text-[11px] text-muted underline hover:text-accent">{lang === "de" ? "Datenschutzerklärung" : "Privacy policy"}</Link>
+          <Link prefetch={false} href={localePath("/datenschutz")} className="text-[11px] text-muted underline hover:text-accent">{lang === "de" ? "Datenschutzerklärung" : "Privacy policy"}</Link>
         </div>
       </div>
     </section>

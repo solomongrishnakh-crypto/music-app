@@ -84,7 +84,7 @@ function RefList({ items, empty, lang }: { items: ReichRef[]; empty: string; lan
         return (
           <li key={it.n}>
             {it.s ? (
-              <Link
+              <Link prefetch={false}
                 href={langPath(`/imperien/reich/${it.s}`, lang)}
                 className="inline-block border border-border px-3 py-1.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
               >
@@ -200,11 +200,11 @@ export default function ReichView({ r, lang }: { r: Reich; lang: Lang }) {
     <main lang={lang} dir={dir} className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
         <span>/</span>
-        <Link href={langPath("/imperien", lang)} className="hover:text-accent">{T.crumbMap}</Link>
+        <Link prefetch={false} href={langPath("/imperien", lang)} className="hover:text-accent">{T.crumbMap}</Link>
         <span>/</span>
-        <Link href={langPath("/imperien/reiche", lang)} className="hover:text-accent">{T.crumbAll}</Link>
+        <Link prefetch={false} href={langPath("/imperien/reiche", lang)} className="hover:text-accent">{T.crumbAll}</Link>
       </nav>
 
       <p className="label-mono text-xs uppercase text-accent">{T.eras[eraIndex(r.from)]}</p>
@@ -234,7 +234,7 @@ export default function ReichView({ r, lang }: { r: Reich; lang: Lang }) {
         <figcaption className="border-t border-border px-3 py-2 text-xs text-muted">{fill(T.mapCaption, v)}</figcaption>
       </figure>
 
-      <Link
+      <Link prefetch={false}
         href={`${langPath("/imperien", lang)}?jahr=${r.peakYear}`}
         className="mt-4 inline-block border border-accent px-4 py-2.5 text-sm uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-black"
       >
@@ -306,7 +306,7 @@ export default function ReichView({ r, lang }: { r: Reich; lang: Lang }) {
         <h2 className="font-display text-lg font-bold text-foreground sm:text-xl">{T.h2More}</h2>
         <ul className="mt-3 space-y-2 text-sm">
           <li>
-            <Link href={`${langPath("/imperien", lang)}?jahr=${r.peakYear}`} className="text-accent hover:underline">
+            <Link prefetch={false} href={`${langPath("/imperien", lang)}?jahr=${r.peakYear}`} className="text-accent hover:underline">
               {fill(T.moreMap, v)}
             </Link>{" "}
             {T.moreMapHint}
@@ -322,7 +322,7 @@ export default function ReichView({ r, lang }: { r: Reich; lang: Lang }) {
             </a>
           </li>
           <li>
-            <Link href={langPath("/imperien/reiche", lang)} className="text-accent hover:underline">
+            <Link prefetch={false} href={langPath("/imperien/reiche", lang)} className="text-accent hover:underline">
               {fill(T.moreAll, { n: REICHE_INDEX.length })}
             </Link>
           </li>
