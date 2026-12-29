@@ -8,7 +8,6 @@ import ScrollKeeper from "@/components/ScrollKeeper";
 import FeedbackBox from "@/components/FeedbackBox";
 import PersistentPlayerBar from "@/components/player/PersistentPlayerBar";
 import { HOME_KEYWORDS } from "@/lib/seoKeywords";
-import Script from "next/script";
 import { PAGE_SEO, hreflang } from "@/lib/seoI18n";
 
 const jetbrainsMono = JetBrains_Mono({
@@ -144,9 +143,6 @@ export default function RootLayout({
             <FeedbackBox />
           </PlayerProvider>
         </LanguageProvider>
-        {/* Besucherzahlen (Vercel Web Analytics, ohne Cookies): wirkt, sobald
-            "Analytics" im Vercel-Dashboard des Projekts eingeschaltet ist */}
-        <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
       </body>
     </html>
   );
