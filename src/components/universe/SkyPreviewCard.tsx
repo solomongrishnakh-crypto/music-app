@@ -342,7 +342,7 @@ export default function SkyPreviewCard({ label, title }: { label: string; title:
 
   const P = PREPARED[idx];
   return (
-    <Link
+    <Link prefetch={false}
       ref={wrapRef}
       href={localePath("/sternenhimmel")}
       className="hud-card group relative block h-52 w-full overflow-hidden sm:h-64"

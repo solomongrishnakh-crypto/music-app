@@ -85,9 +85,9 @@ export function ObjectView({ o, lang }: { o: FamousObject; lang: OLang }) {
     <main lang={lang} className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{t.home}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{t.home}</Link>
         <span>/</span>
-        <Link href={langPath("/objekte", lang)} className="hover:text-accent">{t.index}</Link>
+        <Link prefetch={false} href={langPath("/objekte", lang)} className="hover:text-accent">{t.index}</Link>
       </nav>
       <p className="label-mono text-xs uppercase text-accent">{x.kind}</p>
       <h1 className="font-display mt-2 text-3xl font-bold text-foreground sm:text-5xl">{x.name}</h1>
@@ -100,7 +100,7 @@ export function ObjectView({ o, lang }: { o: FamousObject; lang: OLang }) {
         </figure>
       )}
 
-      <Link href={`${langPath("/sternenhimmel", lang)}?d=${o.id}`} className="mt-5 inline-block border border-accent px-4 py-2.5 text-sm uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-black">
+      <Link prefetch={false} href={`${langPath("/sternenhimmel", lang)}?d=${o.id}`} className="mt-5 inline-block border border-accent px-4 py-2.5 text-sm uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-black">
         ▶ {t.open}
       </Link>
 
@@ -139,7 +139,7 @@ export function ObjectView({ o, lang }: { o: FamousObject; lang: OLang }) {
         <h2 className="font-display text-lg font-bold text-foreground">{t.more}</h2>
         <ul className="mt-3 flex flex-wrap gap-2">
           {FAMOUS.filter((f) => f.id !== o.id).map((f) => (
-            <li key={f.id}><Link href={langPath(`/objekte/${f.id}`, lang)} className={linkCls}>{f[lang].name}</Link></li>
+            <li key={f.id}><Link prefetch={false} href={langPath(`/objekte/${f.id}`, lang)} className={linkCls}>{f[lang].name}</Link></li>
           ))}
         </ul>
       </section>
@@ -153,14 +153,14 @@ export function ObjectIndexView({ lang }: { lang: OLang }) {
   return (
     <main lang={lang} className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
       <nav aria-label="breadcrumb" className="label-mono mb-6 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{t.home}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{t.home}</Link>
       </nav>
       <h1 className="font-display text-3xl font-bold text-foreground sm:text-5xl">{t.index}</h1>
       <p className="mt-4 leading-relaxed text-foreground/90">{t.idxIntro}</p>
       <ul className="mt-8 grid gap-3 sm:grid-cols-2">
         {FAMOUS.map((f) => (
           <li key={f.id}>
-            <Link href={langPath(`/objekte/${f.id}`, lang)} className="hud-card block h-full border border-border p-4 transition-colors hover:border-accent">
+            <Link prefetch={false} href={langPath(`/objekte/${f.id}`, lang)} className="hud-card block h-full border border-border p-4 transition-colors hover:border-accent">
               <span className="label-mono text-[10px] uppercase text-accent">{f[lang].kind}</span>
               <span className="font-display mt-1 block text-xl font-bold text-foreground">{f[lang].name}</span>
               <span className="mt-2 block text-sm text-muted">{f[lang].text[0].slice(0, 140).replace(/\s+\S*$/, "")} …</span>

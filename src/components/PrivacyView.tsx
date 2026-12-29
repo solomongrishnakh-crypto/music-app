@@ -90,7 +90,7 @@ export default function PrivacyView({ lang, urlLang }: { lang: PL; urlLang: Para
   return (
     <main lang={lang} className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
       <nav className="label-mono mb-6 text-xs uppercase text-muted">
-        <Link href={langPath("/", urlLang)} className="hover:text-accent">{t.back}</Link>
+        <Link prefetch={false} href={langPath("/", urlLang)} className="hover:text-accent">{t.back}</Link>
       </nav>
       <h1 className="font-display text-3xl font-bold text-foreground sm:text-4xl">{t.title}</h1>
       <p className="mt-1 text-xs text-muted">{t.updated} · {BASE_URL.replace("https://", "")}</p>

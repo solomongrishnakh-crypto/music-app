@@ -45,7 +45,7 @@ export default function FeaturesSection() {
           am Handy flache Zeilen (Symbol · Titel · Pfeil), am PC drei Kacheln */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
         {CARDS.map((c) => (
-          <Link
+          <Link prefetch={false}
             key={c.index}
             href={c.href}
             className="hud-card feat-card group relative flex items-center gap-4 overflow-hidden p-4 sm:flex-col sm:items-start sm:gap-4 sm:p-6"
@@ -101,13 +101,13 @@ export default function FeaturesSection() {
       </div>
 
       <p className="mt-4 text-center">
-        <Link
+        <Link prefetch={false}
           href={localePath("/weltraum-rechner")}
           className="label-mono inline-block border border-border px-3 py-1.5 text-[10px] uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"
         >
           {(TOOLS_PAGE[lang] ?? TOOLS_PAGE.en).link} →
         </Link>
-        <Link
+        <Link prefetch={false}
           href={localePath("/geburtstag")}
           className="label-mono ml-2 inline-block border border-border px-3 py-1.5 text-[10px] uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"
         >

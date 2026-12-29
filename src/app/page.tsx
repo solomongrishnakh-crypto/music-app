@@ -246,7 +246,7 @@ export default function Home() {
 
         <div className="mx-auto flex w-full max-w-2xl items-stretch gap-2">
           {/* Musik-Symbol links neben der Suche: führt direkt zur Musik-Seite */}
-          <Link
+          <Link prefetch={false}
             href={localePath("/musik")}
             aria-label={(MUSIC_TEXT[lang] ?? MUSIC_TEXT.en).tag}
             title={(MUSIC_TEXT[lang] ?? MUSIC_TEXT.en).tag}

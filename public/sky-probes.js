@@ -58,9 +58,8 @@
   const chip = document.createElement("button"); chip.id = "prbChip"; chip.type = "button"; chip.hidden = true; document.body.appendChild(chip);
   const panel = document.createElement("div"); panel.id = "prbPanel"; panel.hidden = true; document.body.appendChild(panel);
   const lb = document.createElement("div"); lb.id = "prbLb"; lb.hidden = true; document.body.appendChild(lb); // Bildansicht (26.10.2026): sichtbarer ✕-Knopf; die Handy-Zurücktaste schliesst nur das Bild, nicht die ganze Seite
-  const closeLb = () => { if (lb.hidden) return; lb.hidden = true; lb.innerHTML = ""; if (history.state && history.state.prbLb) { try { history.back(); } catch (e) { /* egal */ } } };
+  const closeLb = () => { if (lb.hidden) return; lb.hidden = true; lb.innerHTML = ""; };
   lb.onclick = closeLb;
-  addEventListener("popstate", () => { if (!lb.hidden) { lb.hidden = true; lb.innerHTML = ""; } });
   let sel = -1, live = null; const mk = new Array(N).fill(null);
   function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
   function loop() {
@@ -114,7 +113,7 @@
     }
   });
   function showImg(list, j) {
-    const im0 = list[j], wasHidden = lb.hidden; lb.innerHTML = "";
+    const im0 = list[j]; lb.innerHTML = "";
     const im = document.createElement("img"); im.referrerPolicy = "no-referrer"; im.alt = im0[0]; im.src = fp(im0[0], 1600); im.onclick = (e) => e.stopPropagation();
     const d = el("div", "", (de ? im0[1] : im0[2]) + " · " + (j + 1) + "/" + list.length + " · "); const a = document.createElement("a");
     a.href = "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(im0[0].replace(/ /g, "_")); a.target = "_blank"; a.rel = "noopener"; a.textContent = "Commons ↗"; a.style.color = "inherit"; a.onclick = (e) => e.stopPropagation();
@@ -128,7 +127,6 @@
       lb.append(pv, nx);
     }
     lb.hidden = false;
-    if (wasHidden) { try { history.pushState({ prbLb: 1 }, ""); } catch (e) { /* egal */ } }
   }
   function stat(label, id, wide) { const c = el("div", wide ? "c wide" : "c"); c.append(el("small", "", label)); const b = el("b"); b.id = id; c.append(b); return c; }
   function open(i) {

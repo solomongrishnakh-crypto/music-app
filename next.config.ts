@@ -43,11 +43,11 @@ const securityHeaders = [
       // 'unsafe-eval' wird nur im Dev-Modus gebraucht (Next.js Hot-Reload
       // nutzt intern eval()) — im Produktivbetrieb (npm run build/start)
       // ist es automatisch draußen, dann ist die Policy strenger.
-      `script-src 'self' 'unsafe-inline' ${isDev ? "'unsafe-eval' " : ""}https://www.youtube.com https://s.ytimg.com https://unpkg.com https://w.soundcloud.com`,
+      `script-src 'self' 'unsafe-inline' ${isDev ? "'unsafe-eval' " : ""}https://www.youtube.com https://s.ytimg.com https://unpkg.com https://w.soundcloud.com https://static.cloudflareinsights.com`,
       "style-src 'self' 'unsafe-inline' https://unpkg.com",
       "img-src 'self' data: https:",
       "media-src 'self' https://commons.wikimedia.org https://upload.wikimedia.org",
-      "connect-src 'self' https://www.googleapis.com https://api.spaceflightnewsapi.net https://techcrunch.com https://unpkg.com https://*.wikipedia.org https://geocoding-api.open-meteo.com https://simbad.cds.unistra.fr",
+      "connect-src 'self' https://www.googleapis.com https://api.spaceflightnewsapi.net https://techcrunch.com https://unpkg.com https://*.wikipedia.org https://geocoding-api.open-meteo.com https://simbad.cds.unistra.fr https://cloudflareinsights.com",
       // SoundCloud-Player (Musik im Sternenhimmel, 06.10.2026)
       "frame-src 'self' https://www.youtube.com https://w.soundcloud.com",
       "font-src 'self' data:",

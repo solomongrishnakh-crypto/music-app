@@ -38,14 +38,14 @@ export default function ReicheIndexView({ lang }: { lang: Lang }) {
   return (
     <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-4xl px-4 pb-16 pt-6 sm:px-6">
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
         <span>/</span>
-        <Link href={langPath("/imperien", lang)} className="hover:text-accent">{T.crumbMap}</Link>
+        <Link prefetch={false} href={langPath("/imperien", lang)} className="hover:text-accent">{T.crumbMap}</Link>
       </nav>
       <h1 className="font-display text-2xl font-bold text-foreground sm:text-4xl">{T.indexH1}</h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-foreground/90">
         {fill(T.indexIntro, { n: REICHE_INDEX.length })}{" "}
-        <Link href={langPath("/imperien", lang)} className="text-accent hover:underline">
+        <Link prefetch={false} href={langPath("/imperien", lang)} className="text-accent hover:underline">
           {T.indexToMap}
         </Link>
       </p>
@@ -60,7 +60,7 @@ export default function ReicheIndexView({ lang }: { lang: Lang }) {
           <ul className="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2">
             {items.map((r) => (
               <li key={r.slug} className="flex items-baseline justify-between gap-2 border-b border-border/60 py-1.5">
-                <Link href={langPath(`/imperien/reich/${r.slug}`, lang)} className="text-sm text-foreground hover:text-accent">
+                <Link prefetch={false} href={langPath(`/imperien/reich/${r.slug}`, lang)} className="text-sm text-foreground hover:text-accent">
                   {name(r)}
                 </Link>
                 <span className="label-mono shrink-0 text-[10px] text-muted">

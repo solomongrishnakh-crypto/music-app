@@ -63,7 +63,7 @@ export default async function LangSternenhimmel({ params, searchParams }: Props)
       <h1 className="sr-only">{seo.title}</h1>
       <p className="sr-only">{seo.description}</p>
       <p className="sr-only">
-        <Link href={langPath("/himmel-heute", l)}>{skyTodayTexts(l).title}</Link>
+        <Link prefetch={false} href={langPath("/himmel-heute", l)}>{skyTodayTexts(l).title}</Link>
       </p>
       <iframe
         src={`/sternenhimmel.html?lang=${l}${cg}`}

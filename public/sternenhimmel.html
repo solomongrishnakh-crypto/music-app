@@ -2856,19 +2856,17 @@ function galOpen(s) {
   const msg = document.createElement("p"); msg.textContent = L.load; msg.style.cssText = "color:#fff;opacity:.7;text-align:center";
   const src = document.createElement("p"); src.textContent = L.src; src.style.cssText = "color:#fff;opacity:.5;font-size:11px;text-align:center;max-width:700px;margin:18px auto 0";
   ov.append(close, h, msg, grid, src); document.body.appendChild(ov);
-  const big = document.createElement("div");
+  const big = document.createElement("div"); big.id = "galBig";
   big.style.cssText = "position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;box-sizing:border-box";
   const bi = document.createElement("img"); bi.style.cssText = "max-width:100%;max-height:72vh;object-fit:contain;border-radius:6px";
   const bc = document.createElement("div"); bc.style.cssText = "color:#fff;font-size:13px;line-height:1.45;max-width:640px;margin-top:12px;text-align:center;opacity:.9";
   const bl = document.createElement("a"); bl.target = "_blank"; bl.rel = "noopener"; bl.textContent = "NASA ↗"; bl.style.cssText = "color:#9fc2ff;font-size:13px;margin-top:8px";
   // Großansicht: sichtbarer Zurück-Knopf + Handy-Zurücktaste schließt nur das Bild (Nutzer 23.10.2026: "kein zurück button")
-  const closeBig = () => { if (big.style.display === "none") return; big.style.display = "none"; if (history.state && history.state.galBig) history.back(); };
+  const closeBig = () => { if (big.style.display === "none") return; big.style.display = "none"; };
   const bb = document.createElement("button"); bb.type = "button"; bb.textContent = "← " + L.back; bb.setAttribute("aria-label", L.back);
   bb.style.cssText = "position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:15px;z-index:61";
   bb.onclick = (e) => { e.stopPropagation(); closeBig(); };
   big.append(bb, bi, bc, bl); big.onclick = (e) => { if (e.target !== bl) closeBig(); }; ov.appendChild(big);
-  const onPop = () => { if (big.style.display !== "none") big.style.display = "none"; if (!document.getElementById("galOv")) removeEventListener("popstate", onPop); };
-  addEventListener("popstate", onPop);
   const list = galList(s);
   msg.remove();
   if (!list.length) { const n = document.createElement("p"); n.textContent = L.none; n.style.cssText = "color:#fff;opacity:.7;text-align:center"; ov.insertBefore(n, grid); return; }
@@ -2879,7 +2877,7 @@ function galOpen(s) {
     galFall(im, x.tf, () => f.remove());
     f.appendChild(im);
     if (x.art) { f.style.position = "relative"; const bd = document.createElement("span"); bd.textContent = L.art; bd.style.cssText = "position:absolute;left:6px;bottom:6px;padding:2px 7px;border-radius:999px;background:rgba(20,10,40,.85);border:1px solid rgba(255,200,120,.7);color:#ffd9a0;font-size:10.5px"; f.appendChild(bd); }
-    f.onclick = () => { galFall(bi, x.bf); bi.src = x.big; bc.textContent = (x.art ? L.art + ": " : "") + x.cap; bl.href = x.page; bl.textContent = x.id.startsWith("c:") ? "Wikimedia Commons ↗" : x.id.startsWith("l:") ? "↗" : "NASA ↗"; big.style.display = "flex"; try { history.pushState({ galBig: 1 }, ""); } catch (e) {} };
+    f.onclick = () => { galFall(bi, x.bf); bi.src = x.big; bc.textContent = (x.art ? L.art + ": " : "") + x.cap; bl.href = x.page; bl.textContent = x.id.startsWith("c:") ? "Wikimedia Commons ↗" : x.id.startsWith("l:") ? "↗" : "NASA ↗"; big.style.display = "flex"; };
     grid.appendChild(f);
   }
 }
@@ -4052,3 +4050,4 @@ requestAnimationFrame(frame);
 <script src="sky-kepler.js"></script>
 <script src="sky-stardesc.js"></script>
 <script src="sky-famous.js"></script>
+<script src="sky-back.js"></script>

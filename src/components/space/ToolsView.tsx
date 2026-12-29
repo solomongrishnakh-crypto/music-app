@@ -63,7 +63,7 @@ export default function ToolsView({ lang }: { lang: Lang }) {
     <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-5xl px-4 pb-16 pt-6 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{S.crumbHome}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{S.crumbHome}</Link>
       </nav>
       <h1 className="font-display text-3xl font-bold text-foreground sm:text-5xl">{T.h1}</h1>
       <p className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground/90">{T.intro}</p>

@@ -44,9 +44,9 @@ export function MapView({ lang }: { lang: Lang }) {
     <main lang={lang} dir={dirOf(lang)} className="pb-16 pt-4">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="breadcrumb" className="label-mono mx-auto flex max-w-[900px] flex-wrap gap-x-2 px-4 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{U.home}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{U.home}</Link>
         <span>/</span>
-        <Link href={langPath("/imperien", lang)} className="hover:text-accent">{U.history}</Link>
+        <Link prefetch={false} href={langPath("/imperien", lang)} className="hover:text-accent">{U.history}</Link>
       </nav>
       <ReligionMap lang={lang} />
       <section className="mx-auto mt-10 max-w-[900px] px-4">
@@ -55,7 +55,7 @@ export function MapView({ lang }: { lang: Lang }) {
         <ul className="mt-4 flex flex-wrap gap-2">
           {REL_KEYS.map((k, i) => (
             <li key={k}>
-              <Link href={langPath(detailPath(k), lang)} className="label-mono inline-block border border-border px-3 py-1.5 text-xs uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent">
+              <Link prefetch={false} href={langPath(detailPath(k), lang)} className="label-mono inline-block border border-border px-3 py-1.5 text-xs uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent">
                 {N[i]}
               </Link>
             </li>
@@ -112,9 +112,9 @@ export function DetailView({ keyId, lang }: { keyId: RelKey; lang: Lang }) {
     <main lang={en ? "en" : "de"} dir="ltr" className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{U.home}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{U.home}</Link>
         <span>/</span>
-        <Link href={langPath(MAP, lang)} className="hover:text-accent">{U.boxTitle}</Link>
+        <Link prefetch={false} href={langPath(MAP, lang)} className="hover:text-accent">{U.boxTitle}</Link>
       </nav>
       <h1 className="font-display text-3xl font-bold text-foreground sm:text-5xl">{name}</h1>
       <dl className="hud-card mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border border-border p-4 text-sm">
@@ -134,7 +134,7 @@ export function DetailView({ keyId, lang }: { keyId: RelKey; lang: Lang }) {
         </ul>
       </section>
       <p className="mt-6 text-xs text-muted">{D.note}</p>
-      <Link
+      <Link prefetch={false}
         href={`${langPath(MAP, lang)}?r=${keyId}`}
         className="mt-6 inline-block border border-accent px-4 py-2.5 text-sm uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-black"
       >
@@ -145,7 +145,7 @@ export function DetailView({ keyId, lang }: { keyId: RelKey; lang: Lang }) {
         <ul className="mt-3 flex flex-wrap gap-2">
           {REL_KEYS.filter((k) => k !== keyId).map((k) => (
             <li key={k}>
-              <Link href={langPath(detailPath(k), lang)} className="label-mono inline-block border border-border px-3 py-1.5 text-xs uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent">
+              <Link prefetch={false} href={langPath(detailPath(k), lang)} className="label-mono inline-block border border-border px-3 py-1.5 text-xs uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent">
                 {names[REL_KEYS.indexOf(k)]}
               </Link>
             </li>

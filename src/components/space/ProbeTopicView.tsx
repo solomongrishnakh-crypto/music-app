@@ -46,7 +46,7 @@ export default function ProbeTopicView({ t, lang }: { t: Topic; lang: TopicLang 
     <main lang={lang} className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{U.home}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{U.home}</Link>
         <span>/</span>
         <span>{x.h1}</span>
       </nav>
@@ -88,7 +88,7 @@ export default function ProbeTopicView({ t, lang }: { t: Topic; lang: TopicLang 
             const e = findSkyEntry(id);
             return e ? (
               <li key={id}>
-                <Link href={langPath(`/himmelsposition/${id}`, lang)} className="inline-block border border-accent px-4 py-2 text-sm text-accent transition-colors hover:bg-accent hover:text-black">
+                <Link prefetch={false} href={langPath(`/himmelsposition/${id}`, lang)} className="inline-block border border-accent px-4 py-2 text-sm text-accent transition-colors hover:bg-accent hover:text-black">
                   {skyName(e, lang)} →
                 </Link>
               </li>
@@ -102,12 +102,12 @@ export default function ProbeTopicView({ t, lang }: { t: Topic; lang: TopicLang 
         <ul className="mt-3 flex flex-wrap gap-2">
           {TOPICS.filter((o) => o.id !== t.id).map((o) => (
             <li key={o.id}>
-              <Link href={langPath(o.path, lang)} className="inline-block border border-border px-3 py-1.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent">{o[lang].h1}</Link>
+              <Link prefetch={false} href={langPath(o.path, lang)} className="inline-block border border-border px-3 py-1.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent">{o[lang].h1}</Link>
             </li>
           ))}
           {t.probes.map((id) => (
             <li key={id}>
-              <Link href={langPath(`/sonnensystem/${id}`, lang)} className="inline-block border border-border px-3 py-1.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent">
+              <Link prefetch={false} href={langPath(`/sonnensystem/${id}`, lang)} className="inline-block border border-border px-3 py-1.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent">
                 {skyName(findSkyEntry(id)!, lang)}
               </Link>
             </li>

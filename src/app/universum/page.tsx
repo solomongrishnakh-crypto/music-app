@@ -1409,7 +1409,7 @@ export default function UniversumPage() {
 
       <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 pb-20 pt-10 sm:px-8 sm:pt-14">
         <div className="mb-8 flex items-center justify-between">
-          <Link
+          <Link prefetch={false}
             href={localePath("/")}
             className="label-mono inline-flex w-fit items-center gap-2 text-xs uppercase text-muted transition-colors hover:text-accent"
           >
@@ -1467,7 +1467,7 @@ export default function UniversumPage() {
         <div className="hud-card flex flex-col items-center overflow-hidden p-3 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center lg:gap-x-8 lg:p-5">
           <Gear3D className="h-60 w-full sm:h-72 lg:row-span-2 lg:h-80" />
           <p className="mt-2 max-w-md text-center text-[10px] leading-snug text-muted lg:mt-0 lg:max-w-none lg:self-end lg:text-left lg:text-xs">{t("gearCaption")}</p>
-          <Link
+          <Link prefetch={false}
             href={localePath("/maschine-der-ewigkeit")}
             className="label-mono mt-3 inline-block lg:self-start lg:justify-self-start border border-border px-3 py-1.5 text-[10px] uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"
           >
@@ -1565,7 +1565,7 @@ export default function UniversumPage() {
               ["/sternbilder", t("linkConstellations")],
             ] as const
           ).map(([href, label]) => (
-            <Link
+            <Link prefetch={false}
               key={href}
               href={localePath(href)}
               className="label-mono border border-border px-4 py-2.5 text-xs uppercase tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"

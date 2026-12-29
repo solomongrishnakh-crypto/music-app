@@ -79,9 +79,9 @@ export default function BodyView({ b, lang }: { b: PlanetData; lang: Lang }) {
     <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="breadcrumb" className="label-mono mb-6 flex flex-wrap gap-x-2 text-xs uppercase text-muted">
-        <Link href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
+        <Link prefetch={false} href={langPath("/", lang)} className="hover:text-accent">{T.crumbHome}</Link>
         <span>/</span>
-        <Link href={langPath("/sonnensystem", lang)} className="hover:text-accent">{T.crumbSolar}</Link>
+        <Link prefetch={false} href={langPath("/sonnensystem", lang)} className="hover:text-accent">{T.crumbSolar}</Link>
       </nav>
       <p className="label-mono text-xs uppercase text-accent">{kindLabel(b, lang)}</p>
       <h1 className="font-display mt-2 text-3xl font-bold text-foreground sm:text-5xl">{name}</h1>
@@ -144,14 +144,14 @@ export default function BodyView({ b, lang }: { b: PlanetData; lang: Lang }) {
       )}
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link
+        <Link prefetch={false}
           href={`${langPath("/universum", lang)}?solar=${encodeURIComponent(b.id)}`}
           className="inline-block border border-accent px-4 py-2.5 text-sm uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-black"
         >
           ▶ {T.open3d}
         </Link>
         {b.id !== "earth" && (
-          <Link
+          <Link prefetch={false}
             href={langPath(`/himmelsposition/${b.id}`, lang)}
             className="inline-block border border-border px-4 py-2.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
           >
@@ -173,7 +173,7 @@ export default function BodyView({ b, lang }: { b: PlanetData; lang: Lang }) {
         <ul className="mt-3 flex flex-wrap gap-2">
           {SPACE_BODIES.filter((o) => o.id !== b.id).map((o) => (
             <li key={o.id}>
-              <Link
+              <Link prefetch={false}
                 href={langPath(`/sonnensystem/${o.id}`, lang)}
                 className="inline-block border border-border px-3 py-1.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
               >
